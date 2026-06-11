@@ -1,0 +1,319 @@
+<main class="page" *ngIf="vm$ | async as vm; else loading">
+  <section
+    class="hero"
+    [style.background-image]="'linear-gradient(120deg, rgba(8, 36, 31, 0.94), rgba(12, 83, 68, 0.78)), url(' + vm.heroImage + ')'"
+  >
+    <nav class="navbar">
+      <div class="brand">
+        <img [src]="vm.project.logo" [alt]="vm.project.projectName + ' logo'" />
+        <div>
+          <strong>{{ vm.project.projectName }}</strong>
+          <span>{{ vm.project.city }}, {{ vm.project.state }}</span>
+        </div>
+      </div>
+
+      <button class="refresh-btn" type="button" (click)="refresh()">
+        Refresh Data
+      </button>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">{{ vm.propertyCategory }}</p>
+        <h1>{{ vm.project.descriptionTitle }}</h1>
+        <h2>{{ vm.project.descriptionSubTitle }}</h2>
+
+        <p class="hero-description">
+          {{ vm.project.descriptionOverview }}
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-btn" [href]="'tel:' + vm.project.countryCode + vm.project.phoneNo">
+            Call Sales Team
+          </a>
+
+          <a
+            class="secondary-btn"
+            [href]="'https://www.google.com/maps?q=' + vm.project.latitude + ',' + vm.project.longitude"
+            target="_blank"
+            rel="noopener"
+          >
+            View Location
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-gallery">
+        <div class="hero-main-image">
+          <img [src]="vm.project.imageList[0] || vm.heroImage" alt="Main project image" />
+        </div>
+
+        <div class="hero-small-grid">
+          <img [src]="vm.project.imageList[1] || vm.heroImage" alt="Project image" />
+          <img [src]="vm.project.imageList[2] || vm.project.sitePlan" alt="Project image" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats-section">
+    <article class="stat-card">
+      <span>Total Units</span>
+      <strong>{{ vm.project.totalUnit }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Tenure</span>
+      <strong>{{ vm.tenure }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Land Size</span>
+      <strong>{{ vm.project.landSize }} {{ vm.project.metricUnit }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Bumi Discount</span>
+      <strong>{{ vm.bumiDiscount }}</strong>
+    </article>
+  </section>
+
+  <section class="section overview-section">
+    <div class="overview-image">
+      <img [src]="vm.project.imageList[1] || vm.heroImage" alt="Project overview image" />
+    </div>
+
+    <div class="overview-content">
+      <p class="section-label">Project Overview</p>
+      <h2>Modern terrace living in {{ vm.project.city }}</h2>
+      <p>
+        {{ vm.project.descriptionOverview }}
+      </p>
+
+      <div class="overview-info-grid">
+        <div>
+          <span>Location</span>
+          <strong>{{ vm.project.city }}, {{ vm.project.state }}</strong>
+        </div>
+
+        <div>
+          <span>Property Type</span>
+          <strong>{{ vm.propertyTypes }}</strong>
+        </div>
+
+        <div>
+          <span>Booking Fee</span>
+          <strong>{{ vm.project.currency }} {{ vm.project.bookingFees }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section details-section">
+    <div class="section-heading">
+      <p class="section-label">Project Details</p>
+      <h2>Project Information</h2>
+    </div>
+
+    <div class="details-grid">
+      <article class="detail-card large-card">
+        <span>Address</span>
+        <strong>{{ vm.address }}</strong>
+      </article>
+
+      <article class="detail-card">
+        <span>Phone</span>
+        <strong>{{ vm.phone }}</strong>
+      </article>
+
+      <article class="detail-card">
+        <span>Property Type</span>
+        <strong>{{ vm.propertyTypes }}</strong>
+      </article>
+
+      <article class="detail-card">
+        <span>Tenure</span>
+        <strong>{{ vm.tenure }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="section facilities-section">
+    <div class="section-heading">
+      <p class="section-label">Facilities</p>
+      <h2>Project Features</h2>
+    </div>
+
+    <div class="feature-grid">
+      <article
+        class="feature-card"
+        *ngFor="let item of vm.project.projectDetails || []; trackBy: trackByName"
+      >
+        <div class="feature-image">
+          <img [src]="item.imageUrl" [alt]="item.name" />
+        </div>
+        <h3>{{ item.name }}</h3>
+      </article>
+    </div>
+  </section>
+
+  <section class="layout-section">
+    <div class="section layout-inner">
+      <div class="section-heading light-heading">
+        <p class="section-label">Layouts</p>
+        <h2>Available Home Types</h2>
+      </div>
+
+      <div class="layout-grid">
+        <article
+          class="layout-card"
+          *ngFor="let layout of vm.layouts; trackBy: trackByName"
+        >
+          <div class="layout-image">
+            <img [src]="layout.image" [alt]="layout.name" />
+          </div>
+
+          <div class="layout-body">
+            <div class="layout-title">
+              <h3>{{ layout.name }}</h3>
+              <span>{{ layout.availableUnit }} available</span>
+            </div>
+
+            <p>{{ layout.layoutDescription }}</p>
+
+            <div class="layout-stats">
+              <div>
+                <span>Build Up</span>
+                <strong>{{ layout.buildUpArea }} sq ft</strong>
+              </div>
+
+              <div>
+                <span>Land Area</span>
+                <strong>{{ layout.landArea }} sq ft</strong>
+              </div>
+
+              <div>
+                <span>Total Unit</span>
+                <strong>{{ layout.totalUnit }}</strong>
+              </div>
+            </div>
+
+            <div class="layout-tags">
+              <span
+                *ngFor="let spec of layout.layoutData.layoutSpecification || []; trackBy: trackByName"
+              >
+                {{ spec.name }}
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery-section">
+    <div class="section-heading">
+      <p class="section-label">Gallery</p>
+      <h2>Project Images</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <img
+        *ngFor="let image of vm.project.imageList || []; trackBy: trackByImage"
+        [src]="image"
+        [alt]="vm.project.projectName + ' gallery image'"
+      />
+    </div>
+  </section>
+
+  <section class="section utility-section">
+    <div class="utility-grid">
+      <article class="utility-card">
+        <div class="section-heading compact-heading">
+          <p class="section-label">Fees</p>
+          <h2>Additional Fees</h2>
+        </div>
+
+        <div class="fee-list">
+          <article
+            class="fee-item"
+            *ngFor="let fee of vm.project.additionalFee || []; trackBy: trackByName"
+          >
+            <div class="fee-icon">
+              <img [src]="fee.imageUrl" [alt]="fee.name" />
+            </div>
+
+            <div>
+              <h3>{{ fee.name }}</h3>
+              <p>{{ fee.description || 'Additional payment requirement for this project.' }}</p>
+            </div>
+          </article>
+        </div>
+      </article>
+
+      <article class="utility-card">
+        <div class="section-heading compact-heading">
+          <p class="section-label">Documents</p>
+          <h2>Download Files</h2>
+        </div>
+
+        <div class="document-list">
+          <a
+            *ngFor="let doc of vm.project.documents || []; trackBy: trackByName"
+            [href]="doc.url"
+            target="_blank"
+            rel="noopener"
+          >
+            <div>
+              <strong>{{ doc.value || doc.fileType }}</strong>
+              <span>Open document</span>
+            </div>
+
+            <b>↗</b>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section developer-section">
+    <div class="developer-card">
+      <div class="developer-content">
+        <p class="section-label">Developer</p>
+        <h2>{{ vm.project.companyInfo.name }}</h2>
+
+        <div class="developer-list">
+          <div>
+            <span>Registration No</span>
+            <strong>{{ vm.project.companyInfo.registrationNo }}</strong>
+          </div>
+
+          <div>
+            <span>Email</span>
+            <strong>
+              <a [href]="'mailto:' + vm.project.companyInfo.email">
+                {{ vm.project.companyInfo.email }}
+              </a>
+            </strong>
+          </div>
+
+          <div>
+            <span>Phone</span>
+            <strong>+{{ vm.project.companyInfo.countryCode }} {{ vm.project.companyInfo.phoneNo }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="developer-plan">
+        <img [src]="vm.project.sitePlan" alt="Project site plan" />
+      </div>
+    </div>
+  </section>
+</main>
+
+<ng-template #loading>
+  <div class="loading-screen">
+    <div class="loader"></div>
+    <p>Loading housing project data...</p>
+  </div>
+</ng-template>
